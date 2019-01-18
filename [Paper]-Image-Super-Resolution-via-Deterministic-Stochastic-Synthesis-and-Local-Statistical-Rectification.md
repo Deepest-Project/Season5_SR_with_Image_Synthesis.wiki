@@ -38,3 +38,12 @@ Gabor filter를 이용해서 orientation을 추출해 낼 수 있는데, 원본�
 ## Stochastic Part
 Stochastic Part는 원본 image와 똑같이 복원하는 것보다는 사람이 봤을 때 그럴싸해 보이게 복원하는 것이 중요하다. 그러기 위해서 GAN의 개념을 도입하는 것이 효과적이고 SRGAN과 같은 성공적인 GAN based SR model을 benchmark하게 된다.  
 하지만 SRGAN과 같은 adversarial training의 경우 edge와 같은 deterministic part들을 완벽히 재현하는데 한계를 보였고, 따라서 stochastic한 부분만을 추출하기 위해서 SRGAN의 generator에서 reconstruction loss + adversarial loss를 이용해 학습한 결과에서 reconstruction loss만을 이용해 학습한 결과를 뺀 차이를 stochastic part로 정의하게 된다.
+
+## Fusion Part
+만약 우리가 임의의 image에서 deterministic한 부분과 stochastic한 부분이 어디인지를 알 수 있는 map을 바로 알 수 있다면 위 두 결과를 잘 combine해서 문제를 해결할 수 있다. 하지만 실제로 어느 부분에 deterministic한 SR 결과를 넣어야 하고 어느 부분에 stochastic한 SR 결과를 넣어야하는지 알 수 없기 때문에 이를 위한 network가 또 필요하게 된다.
+
+![Image Fusion을 위한 Network](https://www.researchgate.net/profile/Yizhou_Yu/publication/327832858/figure/fig4/AS:674049059459072@1537717227236/Pipeline-for-image-fusion-and-local-statistical-rectification-a-Deterministic.png)
+
+보다시피 굉장히 network의 구조도 크고 방대하다. 그만큼 Fusion하는 작업이 결코 쉽지 않다는 것을 나타낸다.  
+먼저 M은 binary Mask로 structural한 부분과 아닌 부분을 구분하는 map인데, 이는 딥러닝으로 나오는 map이 아니라 ELSD라는 filter기반 알고리즘을 통해 구해진다.
+
